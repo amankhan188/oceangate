@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Register</title>
+  <link rel="stylesheet" href="../cssandjava/login.css">
+<link rel="shortcut icon" href="../images/logo.png" type="image/x-icon">
+
+<style>
+  .password-box {
+  position: relative;
+  width: 100%;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+
+  <a href="home.html" class="back-btn">← Back</a>
+<div class="container" id="container">
+
+
+
+
+  <!-- REGISTER -->
+  <div class="form-container register">
+    <form>
+  <h1>Create Account</h1>
+
+  <input id="regUsername" type="text" placeholder="Name">
+  <small class="error" id="regUserError"></small>
+
+  <input id="regEmail" type="email" placeholder="Email">
+  <small class="error" id="regEmailError"></small>
+
+<div class="password-box">
+  <input id="regPassword" type="password" placeholder="Password">
+  <span class="toggle-eye" onclick="togglePassword('regPassword', this)">👁</span>
+</div>
+<small class="error" id="regPassError"></small>
+
+  <button type="button" onclick="register()">Register</button>
+</form>
+
+  </div>
+
+  <!-- LOGIN -->
+  <div class="form-container login">
+    <form>
+  <h1>Login</h1>
+
+  <input id="loginEmail" type="email" placeholder="Email">
+  <small class="error" id="loginEmailError"></small>
+
+<div class="password-box">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <span class="toggle-eye" onclick="togglePassword('loginPassword', this)">👁</span>
+</div>
+<small class="error" id="loginPasswordError"></small>
+
+  <button type="button" onclick="login()">Login</button>
+</form>
+
+  </div>
+
+  <div class="overlay-container">
+    <div class="overlay">
+
+      <div class="overlay-panel overlay-left">
+        <h1>Welcome Back!</h1>
+        <p>Already have an account?</p>
+        <button id="loginBtn">Login</button>
+      </div>
+
+      <div class="overlay-panel overlay-right">
+        <h1>Hello, Friend!</h1>
+        <p>Don’t have an account?</p>
+        <button id="registerBtn">Register</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="../cssandjava/login.js"></script>
+<script>
+  function togglePassword(inputId, el) {
+  const input = document.getElementById(inputId);
+
+  if (input.type === "password") {
+    input.type = "text";
+    el.textContent = "hide"; 
+  } else {
+    input.type = "password";
+    el.textContent = "👁"; 
+  }
+}
+</script>
+</body>
+</html>
